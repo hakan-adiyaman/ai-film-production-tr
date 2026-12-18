@@ -1,0 +1,14 @@
+{
+  "scene_id": "scene_03",
+  "duration_seconds": 5,
+  "fps": 24,
+  "resolution": {"width": 1920, "height": 1080},
+  "character": "robot_01",
+  "visual_style": "hand_drawn_2d",
+  "generation_method": "image_to_video",
+  "image_prompt": "Robot standing before a yellow flower in a cracked concrete street, hand-drawn 2D animation",
+  "motion_prompt": "Robot slowly lowers its head to inspect the flower, preserving the character design",
+  "camera": "static",
+  "sound_effects": ["mechanical_joint", "soft_wind"],
+  "status": "pending_approval"
+}
