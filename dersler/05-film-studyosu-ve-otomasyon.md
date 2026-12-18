@@ -218,6 +218,8 @@ Her şeyi aynı anda geliştirmeye çalışmayın.
 
 Bu sistem çalıştıktan sonra ses, montaj, QC ve bütçe ekleyebiliriz. Böylece hata oluştuğunda kaynağını daha kolay buluruz.
 
+Bu yapının modüller, bütçe kontrolü ve üretim loglarıyla çalışan en küçük hâlini [ai-film-studio örneğinde](../ornekler/ai-film-studio/README.md) bulabilirsiniz. Ücret ödemeden test görüntüsüyle bütün hattı deneyebilir, ardından kendi ComfyUI veya servis sağlayıcınızı ekleyebilirsiniz.
+
 ## 11. Başarısız üretimler ve maliyet
 
 Model, sürüm, prompt, seed, çözünürlük, kare sayısı, yöntem, süre, maliyet, hata ve uygulanan çözümü kaydedin.

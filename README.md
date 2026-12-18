@@ -24,6 +24,7 @@ Beş bölüm boyunca, terk edilmiş bir şehirde canlı bir çiçek bulan küç�
 - [Sahne verisi örneği](ornekler/robot-filmi/scene_03.json)
 - [Claude Code proje kuralları örneği](ornekler/robot-filmi/CLAUDE.md)
 - [Kopyalanabilir üretim promptları](prompts/README.md)
+- [Çalışan stüdyo iskeleti: modüller ve loglar](ornekler/ai-film-studio/README.md)
 - [ComfyUI workflow kaynakları](workflows/README.md)
 - [Resmî dokümantasyon ve model kaynakları](kaynaklar/README.md)
 
