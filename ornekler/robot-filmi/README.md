@@ -27,4 +27,5 @@ El çizimi 2D animasyon, ince konturlar, hafif kâğıt dokusu, soluk gri ve kah
 - İlk beş saniyelik hareket denemesinde yürüyüş ve duruşu kontrol et.
 - Sonra diğer sahneler için ayrı önizlemeler al.
 - Ses tasarımını montaj aşamasında ekle.
+- [Altı sahnenin JSON verileri ve teknik test hattı](../ai-film-studio/README.md) stüdyo klasöründe yer alır.
 - Bu klasör senaryo, örnek veri ve kurallar içerir. Gerçek animasyon, model çıktıları ve final MP4 henüz eklenmemiştir.

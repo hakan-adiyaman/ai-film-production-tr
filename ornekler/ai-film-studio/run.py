@@ -27,35 +27,42 @@ def main():
     p.add_argument("--zorla", action="store_true", help="Onaylı (approved) sahneyi yine de üret")
     args = p.parse_args()
 
-    sahne_yolu = Path(args.sahne).resolve()
+    kod, _ = sahne_uret(args.sahne, onay=args.onay, zorla=args.zorla)
+    return kod
+
+
+def sahne_uret(sahne_yolu, *, onay=False, zorla=False, kok=KOK):
+    """Tek sahne: (çıkış kodu, başarılı QC'den geçen kesin video yolu)."""
+    kok = Path(kok)
+    sahne_yolu = Path(sahne_yolu).resolve()
     proje = sahne_yolu.parent.parent.name
     try:
-        log = UretimLogu(KOK / "logs", proje)
+        log = UretimLogu(kok / "logs", proje)
     except ValueError as e:
         print(f"HATA: {e}")
-        return 1
+        return 1, None
 
     try:
         sahne = sahne_oku(sahne_yolu)
     except SahneHatasi as e:
         log.yaz(scene_id=sahne_yolu.stem, stage="load", status="error", error=str(e))
         print(f"HATA: {e}")
-        return 1
+        return 1, None
 
     sid = sahne["scene_id"]
-    if sahne["status"] == "approved" and not args.zorla:
+    if sahne["status"] == "approved" and not zorla:
         log.yaz(scene_id=sid, stage="all", status="skipped_approved")
         print(f"{sid} onaylı; korunuyor (yeniden üretmek için --zorla).")
-        return 0
+        return 0, None
 
     try:
-        butce = Butce(KOK / "configs" / "budget.json", log)
+        butce = Butce(kok / "configs" / "budget.json", log)
     except ButceHatasi as e:
         log.yaz(scene_id=sid, stage="budget", status="error", error=str(e))
         print(f"HATA: {e}")
-        return 2
+        return 2, None
     # Her deneme ayrı dizinde; önceki renderlar korunur.
-    cikti_klasoru = KOK / "previews" / proje / sid / log.calisma_id
+    cikti_klasoru = kok / "previews" / proje / sid / log.calisma_id
     video_yolu = None
 
     for asama in ASAMALAR:
@@ -66,11 +73,11 @@ def main():
             seed=ayar.get("seed"), params=ayar.get("params", {}), estimated_cost=tahmini,
         )
         try:
-            butce.kontrol(sid, tahmini, args.onay)
+            butce.kontrol(sid, tahmini, onay)
         except ButceHatasi as e:
             log.yaz(**ortak, status="skipped_budget", actual_cost=0, error=str(e))
             print(f"DURDU [{asama}]: {e}")
-            return 2
+            return 2, None
 
         try:
             with Kronometre() as k:
@@ -78,7 +85,7 @@ def main():
         except UretimHatasi as e:
             log.yaz(**ortak, status="error", actual_cost=0, duration_s=k.sure, error=str(e))
             print(f"HATA [{asama}]: {e}")
-            return 3
+            return 3, None
 
         log.yaz(**ortak, status="ok", actual_cost=sonuc["actual_cost"],
                 model_version=sonuc.get("model_version"), duration_s=k.sure, output=sonuc["output"])
@@ -94,8 +101,8 @@ def main():
             print(f"QC geçti: {qc['measured']}. Hareket ve karakter için insan incelemesi gerekli.")
         else:
             print("QC sorunları:\n  - " + "\n  - ".join(qc["problems"]))
-            return 4
-    return 0
+            return 4, None
+    return 0, video_yolu
 
 
 if __name__ == "__main__":

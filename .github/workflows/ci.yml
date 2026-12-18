@@ -1,0 +1,46 @@
+name: Studio tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: ornekler/ai-film-studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install jsonschema==4.26.0
+          ffmpeg -version
+          ffprobe -version
+      - name: Run unit and integration tests
+        run: python -m unittest discover -s tests -v
+      - name: Run six-scene full HD dry run
+        run: |
+          python film.py projects/robot-filmi
+          python rapor.py robot-filmi
+      - name: Upload test outputs (not AI-generated footage)
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-dry-run
+          path: |
+            ornekler/ai-film-studio/exports/robot-filmi/*/film.mp4
+            ornekler/ai-film-studio/exports/robot-filmi/*/kontak.png
+            ornekler/ai-film-studio/exports/robot-filmi/*/manifest.json
+            ornekler/ai-film-studio/logs/robot-filmi.jsonl
+          if-no-files-found: error
+          retention-days: 7

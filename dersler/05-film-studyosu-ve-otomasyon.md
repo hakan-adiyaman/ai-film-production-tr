@@ -218,7 +218,7 @@ Her şeyi aynı anda geliştirmeye çalışmayın.
 
 Bu sistem çalıştıktan sonra ses, montaj, QC ve bütçe ekleyebiliriz. Böylece hata oluştuğunda kaynağını daha kolay buluruz.
 
-Bu yapının modüller, bütçe kontrolü ve üretim loglarıyla çalışan en küçük hâlini [ai-film-studio örneğinde](../ornekler/ai-film-studio/README.md) bulabilirsiniz. Ücret ödemeden test görüntüsüyle bütün hattı deneyebilir, ardından kendi ComfyUI veya servis sağlayıcınızı ekleyebilirsiniz.
+Bu yapının modüller, bütçe kontrolü ve üretim loglarıyla çalışan en küçük hâlini [ai-film-studio örneğinde](../ornekler/ai-film-studio/README.md) bulabilirsiniz. Ücret ödemeden test görüntüsüyle bütün hattı deneyebilir, ardından kendi ComfyUI veya servis sağlayıcınızı ekleyebilirsiniz. v0.2.0 ile örnekte altı sahne tek komutla üretiliyor; FFmpeg klipleri aynı formata getiriyor, hazır ses miksini ekliyor ve tek geçişli loudnorm uyguluyor. Her sahneden üç kare alan kontak sayfası insan incelemesini kolaylaştırıyor. Çalıştırmak için stüdyo klasöründe `python film.py projects/robot-filmi` komutunu kullanabilirsiniz. Bu hâli gerçek model çıktısı değil, ücretsiz teknik testtir.
 
 ## 11. Başarısız üretimler ve maliyet
 

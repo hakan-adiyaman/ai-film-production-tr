@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Film sahnesi",
+  "description": "Sahne verisi ve üretim sağlayıcı yapılandırması.",
+  "type": "object",
+  "required": [
+    "scene_id",
+    "duration_seconds",
+    "fps",
+    "resolution",
+    "status",
+    "generation"
+  ],
+  "properties": {
+    "scene_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$"
+    },
+    "duration_seconds": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "fps": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "resolution": {
+      "type": "object",
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 2,
+          "multipleOf": 2
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 2,
+          "multipleOf": 2
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "pending_approval",
+        "approved",
+        "needs_fix"
+      ]
+    },
+    "generation": {
+      "type": "object",
+      "required": [
+        "image",
+        "video"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "image": {
+          "$ref": "#/$defs/stage"
+        },
+        "video": {
+          "$ref": "#/$defs/stage"
+        }
+      }
+    },
+    "character": {
+      "type": "string"
+    },
+    "visual_style": {
+      "type": "string"
+    },
+    "generation_method": {
+      "type": "string"
+    },
+    "image_prompt": {
+      "type": "string"
+    },
+    "motion_prompt": {
+      "type": "string"
+    },
+    "camera": {
+      "type": "string"
+    },
+    "sound_effects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "required": [
+        "provider",
+        "estimated_cost"
+      ],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "estimated_cost": {
+          "type": "number",
+          "minimum": 0
+        },
+        "model": {
+          "type": "string"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "params": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

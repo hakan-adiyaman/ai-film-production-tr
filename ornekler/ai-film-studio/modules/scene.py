@@ -67,4 +67,14 @@ def sahne_oku(yol):
             raise SahneHatasi(f"{yol}: generation.{asama}.estimated_cost sonlu ve negatif olmayan sayı olmalı")
         if "params" in ayar and not isinstance(ayar["params"], dict):
             raise SahneHatasi(f"{yol}: generation.{asama}.params nesne olmalı")
+        if "model" in ayar and not isinstance(ayar["model"], str):
+            raise SahneHatasi(f"{yol}: generation.{asama}.model metin olmalı")
+        if "seed" in ayar and type(ayar["seed"]) is not int:
+            raise SahneHatasi(f"{yol}: generation.{asama}.seed tamsayı olmalı")
+    for alan in ("character", "visual_style", "generation_method", "image_prompt", "motion_prompt", "camera"):
+        if alan in sahne and not isinstance(sahne[alan], str):
+            raise SahneHatasi(f"{yol}: {alan} metin olmalı")
+    if "sound_effects" in sahne and (not isinstance(sahne["sound_effects"], list)
+                                    or any(not isinstance(v, str) for v in sahne["sound_effects"])):
+        raise SahneHatasi(f"{yol}: sound_effects metin dizisi olmalı")
     return sahne

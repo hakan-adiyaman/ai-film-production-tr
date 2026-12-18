@@ -1,0 +1,34 @@
+{
+  "scene_id": "scene_04",
+  "duration_seconds": 5,
+  "fps": 24,
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "character": "robot_01",
+  "visual_style": "hand_drawn_2d",
+  "generation_method": "image_to_video",
+  "image_prompt": "Heavy rain falls; small robot holds a scrap metal sheet over the yellow flower. Round metal head, two blue glowing eyes, compact rusted body, short limbs, three parallel chest scratches; hand-drawn 2D, muted grey-brown palette, paper texture.",
+  "motion_prompt": "Rain falls while robot holds the sheet steadily, protecting the flower",
+  "camera": "medium",
+  "sound_effects": [
+    "rain",
+    "metal"
+  ],
+  "generation": {
+    "image": {
+      "provider": "dry_run",
+      "model": "test-pattern",
+      "seed": 43,
+      "estimated_cost": 0
+    },
+    "video": {
+      "provider": "dry_run",
+      "model": "test-pattern",
+      "seed": 43,
+      "estimated_cost": 0
+    }
+  },
+  "status": "pending_approval"
+}

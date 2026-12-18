@@ -24,9 +24,22 @@ Beş bölüm boyunca, terk edilmiş bir şehirde canlı bir çiçek bulan küç�
 - [Sahne verisi örneği](ornekler/robot-filmi/scene_03.json)
 - [Claude Code proje kuralları örneği](ornekler/robot-filmi/CLAUDE.md)
 - [Kopyalanabilir üretim promptları](prompts/README.md)
-- [Çalışan stüdyo iskeleti: modüller ve loglar](ornekler/ai-film-studio/README.md)
+- [Çalışan stüdyo: altı sahne, montaj, ses ve kalite kontrolü](ornekler/ai-film-studio/README.md)
 - [ComfyUI workflow kaynakları](workflows/README.md)
 - [Resmî dokümantasyon ve model kaynakları](kaynaklar/README.md)
+
+## Hızlı başlangıç — v0.2.0
+
+Python 3.10+ ve FFmpeg/ffprobe kuruluysa örnek filmin 30 saniyelik **teknik testini** API anahtarı, GPU veya üretim kredisi olmadan çalıştırabilirsiniz:
+
+```bash
+git clone https://github.com/hakan-adiyaman/ai-film-production-tr.git
+cd ai-film-production-tr/ornekler/ai-film-studio
+python film.py projects/robot-filmi
+python rapor.py robot-filmi
+```
+
+Altı sahnenin geçici test videoları, 1920×1080 / 24 FPS montaj, sentetik ses, 18 karelik kontak sayfası ve üretim manifesti oluşur. Bunlar gerçek robot animasyonu değil, hattın teknik çıktılarıdır. [Sahne JSON şeması](ornekler/ai-film-studio/schemas/scene.schema.json) ve [otomatik testler](ornekler/ai-film-studio/tests/) de kullanılabilir.
 
 ## Nasıl ilerlemeli?
 
@@ -37,6 +50,14 @@ Beş bölüm boyunca, terk edilmiş bir şehirde canlı bir çiçek bulan küç�
 5. Ses, kurgu, kalite kontrolü ve otomasyonla sistemi tamamlayın.
 
 > Eğitim ücretsizdir; bazı araçlar, modeller, API'ler ve üretim hizmetleri ücretli olabilir. Donanım, model ve yazılım sürümlerine göre sonuçlar değişir. Örnek film ve benchmark sonuçları henüz burada doğrulanmış çıktı olarak paylaşılmamıştır.
+
+## Lisans
+
+- Bu depodaki Hakan Adıyaman'a ait özgün eğitim metinleri, açıklamalar, senaryo, storyboard, örnek promptlar ve sahne verileri: [CC BY 4.0](LICENSE-CONTENT). Paylaşabilir ve uyarlayabilirsiniz; kaynak gösterin, lisans bağlantısını ekleyin ve değişiklikleri belirtin.
+- Yazılım kaynak kodu, testler, JSON şeması ve çalıştırma/CI yapılandırmaları: [MIT](LICENSE). Telif ve lisans bildirimlerini koruyun.
+- Üçüncü taraf araçlar, bağlantılar, modeller, marka adları, ağırlıklar ve başka hak sahiplerine ait varlıklar bu lisansların kapsamına girmez; kendi koşulları geçerlidir.
+
+Örnek kaynak gösterimi: Hakan Adıyaman, *Sıfırdan Yapay Zekâ ile Film Üretimi*, [GitHub](https://github.com/hakan-adiyaman/ai-film-production-tr), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); değişiklik yapıldıysa belirtin.
 
 ## İletişim
 
