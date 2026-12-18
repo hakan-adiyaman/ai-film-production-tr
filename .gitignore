@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.venv/
+node_modules/
+*.safetensors
+*.ckpt
+*.gguf
+*.pt
+*.pth
+*.mp4
+*.mov
+*.wav
+*.zip
+.DS_Store
